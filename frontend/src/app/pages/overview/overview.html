@@ -1,0 +1,39 @@
+<div class="page-header">
+  <div>
+    <h1>Overview</h1>
+    <p>The fleet and the rentals that need attention today.</p>
+  </div>
+  <div class="row">
+    <a class="btn secondary" routerLink="/search">Find a car</a>
+    <a class="btn" routerLink="/rentals/new">New rental</a>
+  </div>
+</div>
+
+<div class="stack">
+  <section class="stats" aria-label="Summary">
+    @for (stat of stats(); track stat.label) {
+      <a class="stat" [routerLink]="stat.link">
+        <div class="stat-value">{{ loaded() ? stat.value : '–' }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </a>
+    }
+  </section>
+
+  <div class="stack">
+    <section class="card flush">
+      <div class="card-header">
+        <h2>Cars to be returned</h2>
+        <a routerLink="/rentals" class="small">All rentals</a>
+      </div>
+      <app-rental-table [rentals]="dueBack()" emptyText="No active rentals." />
+    </section>
+
+    <section class="card flush">
+      <div class="card-header">
+        <h2>Upcoming pickups</h2>
+        <a routerLink="/rentals" class="small">All rentals</a>
+      </div>
+      <app-rental-table [rentals]="upcoming()" emptyText="No upcoming bookings." />
+    </section>
+  </div>
+</div>

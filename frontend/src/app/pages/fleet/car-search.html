@@ -1,0 +1,80 @@
+<div class="page-header">
+  <div>
+    <h1>Find a car</h1>
+    <p>Cars that are not in maintenance and not booked in the chosen period.</p>
+  </div>
+</div>
+
+<div class="stack">
+  <form class="card" [formGroup]="form" (ngSubmit)="search()">
+    <div class="form-grid">
+      <div class="field">
+        <label for="startDate">Pickup date</label>
+        <input id="startDate" type="date" formControlName="startDate" />
+      </div>
+      <div class="field">
+        <label for="endDate">Return date</label>
+        <input id="endDate" type="date" formControlName="endDate" />
+      </div>
+      <div class="field">
+        <label for="city">City</label>
+        <select id="city" formControlName="city">
+          <option value="">Any city</option>
+          @for (city of cities(); track city) {
+            <option [value]="city">{{ city }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category">
+          <option value="">Any category</option>
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn">Search</button>
+    </div>
+  </form>
+
+  @if (cars(); as cars) {
+    <h2>{{ resultTitle() }}</h2>
+    <div class="results">
+      @for (car of cars; track car.id) {
+        <article class="card result">
+          <div>
+            <h3>{{ car.brand }} {{ car.model }}</h3>
+            <span class="muted small"
+              >{{ car.category }} · <span class="mono">{{ car.plateNumber }}</span></span
+            >
+          </div>
+          <div class="muted small">{{ car.branch.name }}, {{ car.branch.city }}</div>
+          <div>
+            <div class="price">{{ price(car) | lei }}</div>
+            <div class="muted small">{{ car.dailyRate | lei }} / day, without extras</div>
+          </div>
+          <div class="row">
+            <a
+              class="btn"
+              routerLink="/rentals/new"
+              [queryParams]="{
+                carId: car.id,
+                startDate: searched().startDate,
+                endDate: searched().endDate,
+              }"
+              >Book</a
+            >
+            <a class="btn secondary" [routerLink]="['/cars', car.id]">Details</a>
+          </div>
+        </article>
+      } @empty {
+        <div class="card empty">
+          No car is free in this period. Try other dates or another city.
+        </div>
+      }
+    </div>
+  }
+</div>

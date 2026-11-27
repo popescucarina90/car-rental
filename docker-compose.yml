@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: car_rental
+      MYSQL_USER: carrental
+      MYSQL_PASSWORD: carrental
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ucarrental", "-pcarrental"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/car_rental
+    ports:
+      - "8090:8090"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - app
+    ports:
+      - "4200:80"

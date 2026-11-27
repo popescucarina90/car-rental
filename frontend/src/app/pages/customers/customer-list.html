@@ -1,0 +1,103 @@
+<div class="page-header">
+  <div>
+    <h1>Customers</h1>
+    <p>Registered customers and their driving licenses.</p>
+  </div>
+  <button type="button" class="btn" (click)="toggleForm()">
+    {{ showForm() ? 'Close form' : 'Register customer' }}
+  </button>
+</div>
+
+<div class="stack">
+  @if (showForm()) {
+    <form class="card" [formGroup]="form" (ngSubmit)="register()">
+      <div class="card-header">
+        <h2>Register customer</h2>
+        <span class="muted small">At least 21 years old, license held for at least 2 years.</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" formControlName="firstName" />
+          <span class="field-error">{{ error(form.controls.firstName) }}</span>
+        </div>
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" formControlName="lastName" />
+          <span class="field-error">{{ error(form.controls.lastName) }}</span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" />
+          <span class="field-error">{{ error(form.controls.email) }}</span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" formControlName="phone" placeholder="07xxxxxxxx" />
+          <span class="field-error">{{ error(form.controls.phone) }}</span>
+        </div>
+        <div class="field">
+          <label for="birthDate">Birth date</label>
+          <input id="birthDate" type="date" formControlName="birthDate" />
+          <span class="field-error">{{ error(form.controls.birthDate) }}</span>
+        </div>
+        <div class="field">
+          <label for="licenseNumber">License number</label>
+          <input id="licenseNumber" formControlName="licenseNumber" placeholder="RO1234567" />
+          <span class="field-error">{{ error(form.controls.licenseNumber) }}</span>
+        </div>
+        <div class="field">
+          <label for="issueDate">License issue date</label>
+          <input id="issueDate" type="date" formControlName="issueDate" />
+          <span class="field-error">{{ error(form.controls.issueDate) }}</span>
+        </div>
+        <div class="field">
+          <label for="expiryDate">License expiry date</label>
+          <input id="expiryDate" type="date" formControlName="expiryDate" />
+          <span class="field-error">{{ error(form.controls.expiryDate) }}</span>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn" [disabled]="saving()">Register</button>
+        <button type="button" class="btn secondary" (click)="toggleForm()">Cancel</button>
+      </div>
+    </form>
+  }
+
+  <section class="card flush">
+    @if (customers().length) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>License</th>
+              <th>License expires</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (customer of customers(); track customer.id) {
+              <tr class="clickable" (click)="open(customer)">
+                <td>{{ customer.id }}</td>
+                <td>
+                  <a [routerLink]="['/customers', customer.id]">
+                    {{ customer.firstName }} {{ customer.lastName }}
+                  </a>
+                </td>
+                <td>{{ customer.email }}</td>
+                <td class="mono">{{ customer.phone }}</td>
+                <td class="mono">{{ customer.drivingLicense.licenseNumber }}</td>
+                <td class="mono">{{ customer.drivingLicense.expiryDate }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty">{{ loaded() ? 'No customers yet.' : 'Loading…' }}</div>
+    }
+  </section>
+</div>

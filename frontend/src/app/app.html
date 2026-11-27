@@ -1,0 +1,39 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a routerLink="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">CR</span>
+      <span>Car Rental</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+    <a class="api-link" href="/swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<div class="toasts" aria-live="polite">
+  @for (toast of notifier.toasts(); track toast.id) {
+    <div class="toast" [class.toast-error]="toast.kind === 'error'" role="status">
+      <span>{{ toast.text }}</span>
+      <button
+        type="button"
+        class="toast-close"
+        (click)="notifier.dismiss(toast.id)"
+        aria-label="Close"
+      >
+        ×
+      </button>
+    </div>
+  }
+</div>

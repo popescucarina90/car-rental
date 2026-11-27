@@ -1,0 +1,48 @@
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--neutral-soft);
+  font-size: 0.8rem;
+}
+
+.steps li.done {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.steps li.done::before {
+  content: '✓';
+  background: var(--success);
+  color: #fff;
+}
+
+.return-fields {
+  margin-top: 12px;
+}
